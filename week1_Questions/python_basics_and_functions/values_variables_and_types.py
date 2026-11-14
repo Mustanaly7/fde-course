@@ -1,4 +1,4 @@
-# Question 1
+# Question 1 ---Delivery Charge----
 
 # customerName = "Karachi Crafts"
 # LampsQuantity = 3
@@ -9,7 +9,7 @@
 
 # print(f"Total Price: {orderTotal} Type: {type(orderTotal)}")
 
-# Question 2
+# Question 2 ---Sales Tax----
 
 # subTotal = 7200
 # salesTax = 0.18
@@ -17,9 +17,9 @@
 # totalAmount = subTotal + taxAmount
 # print(f"Tax on Sub Total: {taxAmount}, Type of Tax: {type(taxAmount)}, Total Amount (Taxed) {totalAmount}")
 
-# taxAmount is float because it includes decimal numbers, while subTotal has whole numbers or just integers 
+# taxAmount is float because it includes decimal numbers, while subTotal has whole numbers or just integers
 
-# Question 3
+# Question 3 ---Splitting a bill----
 
 # dinnerBill = 4750
 # persons = 4
@@ -28,7 +28,7 @@
 # print(f"Whole Number Share per friend: {dinnerBill // persons}")
 # print(f"Rupees Left Over: {dinnerBill % persons}")
 
-# Question 4
+# Question 4 ---Discount and tax----
 
 # phoneCost = 15000
 # discount = 0.10
@@ -44,7 +44,8 @@
 
 # they give the same result because multiplying the 0.90 and 1.18 in either order gives the same result
 
-# Question 5
+# Question 5 ---Packing Boxes----
+
 # numberOfItems = 24
 # numberOfItems = 23
 # boxCapacity = 6

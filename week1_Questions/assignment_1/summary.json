@@ -1,0 +1,12 @@
+{
+    "expense_count": 11,
+    "total": 259630,
+    "by_category": {
+        "Supplies": 41800,
+        "Utilities": 31900,
+        "Equipment": 35000,
+        "Marketing": 15500,
+        "Staff": 60000,
+        "Shoes": 75430
+    }
+}

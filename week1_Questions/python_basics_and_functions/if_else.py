@@ -1,4 +1,4 @@
-# Question 1
+# Question 1 ---Free Delivery----
 
 # total = 6200
 # city = "Lahore"
@@ -8,7 +8,8 @@
 # else:
 #     print("Delivery Charges: Rs 350")
 
-# Question 2
+# Question 2 ---Grades----
+
 # marks = 63
 
 # if marks >= 80:
@@ -20,8 +21,9 @@
 # else:
 #     print("Fail")
 
-# Question3 
-# stock = 12 
+# Question 3 ---Stock check----
+
+# stock = 12
 # quantity = 5
 
 # if quantity <= 0:
@@ -33,7 +35,8 @@
 # else:
 #     print(f"Your Order is confirmed: {quantity}")
 
-# Question 4
+# Question 4 ---Shipping rules----
+
 # weight_kg = 6
 # order_total = 1000
 
@@ -58,7 +61,8 @@
 #         order_total += 700
 #         print(f"Shipping to {city}: Rs {order_total}.")
 
-# Question 5
+# Question 5 ---Ticket triage----
+
 # plan = 'enterprise'
 # hours_open = 6
 # message = 'I want a REFUND'

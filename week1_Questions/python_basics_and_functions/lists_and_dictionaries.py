@@ -1,4 +1,4 @@
-# Question 1
+# Question 1 ---A Product Record----
 
 # prices = [850, 1200, 400]
 
@@ -8,7 +8,7 @@
 # Product = {"name":"Mustansir", "price": 1500, "in_stock":False}
 # print(Product['name'])
 
-# # Question 2
+# Question 2 ---A week of sales----
 
 # DailySales = [18500, 22300, 19800, 25400, 31200, 42800, 38600]
 
@@ -23,10 +23,10 @@
 # print(f"Best Day (Saturday) Sales: Rs {max(DailySales):,}")
 # print(f"Worst Day (Monday) Sales: Rs {min(DailySales):,}")
 
-# Question 3
+# Question 3 ---Stock Levels----
 
-# stockCounts = {"pens": 120, 
-#                "notebooks": 45, 
+# stockCounts = {"pens": 120,
+#                "notebooks": 45,
 #                "staplers": 8}
 
 # stockCounts["markers"] = 60
@@ -39,7 +39,7 @@
 # print(f"Products Count: {len(stockCounts)}")
 # print(stockCounts)
 
-# Question 4
+# Question 4 ---A list of orders----
 
 # discount = 500
 # orders = [
@@ -56,17 +56,17 @@
 # print(f"{len(orders)} orders. {orders[0]['id'], orders[1]['id'], orders[2]['id'], orders[3]['id']}")
 
 
-# Question 5
+# Question 5 ---Customer Profile----
 
-customer = {
-    "name": "Noor Foods",
-    "address": {"city": "Karachi", "area": "Clifton"},
-    "order_totals": [4500, 12800, 2300]
-}
+# customer = {
+#     "name": "Noor Foods",
+#     "address": {"city": "Karachi", "area": "Clifton"},
+#     "order_totals": [4500, 12800, 2300]
+# }
 
-print(f"Customer City: {customer['address']['city']}, Orders: {len(customer['order_totals'])}, Total: {sum(customer['order_totals'])}")
+# print(f"Customer City: {customer['address']['city']}, Orders: {len(customer['order_totals'])}, Total: {sum(customer['order_totals'])}")
 
-customer["order_totals"].append(6100)
-print(f"Customer City: {customer['address']['city']}, Orders: {len(customer['order_totals'])}, Total: {sum(customer['order_totals'])}")
+# customer["order_totals"].append(6100)
+# print(f"Customer City: {customer['address']['city']}, Orders: {len(customer['order_totals'])}, Total: {sum(customer['order_totals'])}")
 
-print(customer.get("phone", "No Phone Number"))
+# print(customer.get("phone", "No Phone Number"))

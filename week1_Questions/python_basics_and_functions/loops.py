@@ -44,6 +44,7 @@
 # print(f"Biggest Order: {biggestSoFar['id']} Rs({biggestSoFar['total']:,})")
 
 # Question 4
+
 # orders = [
 #     {"customer": "Noor Foods", "total": 4500},
 #     {"customer": "Karachi Crafts", "total": 12800},
@@ -64,6 +65,26 @@
 #         customerTotals[customerName] = order['total'] 
 
 # for customer, total in customerTotals.items():
-#     print(f"{customer}: Rs {total:,}")
+#     print(f"{customer} Total Spend: Rs {total:,}")
 
 # Question 5
+# inventory = [
+#     {"name": "Notebook", "stock": 8, "reorder_level": 15, "unit_cost": 90},
+#     {"name": "Pen", "stock": 140, "reorder_level": 50, "unit_cost": 25},
+#     {"name": "Stapler", "stock": 2, "reorder_level": 5, "unit_cost": 650},
+#     {"name": "Marker", "stock": 30, "reorder_level": 30, "unit_cost": 120},
+#     {"name": "Folder", "stock": 11, "reorder_level": 20, "unit_cost": 60},
+# ]
+
+# totalCost = 0
+
+# for items in inventory:
+#     if items['stock'] < items['reorder_level']:
+#         itemsNeededToReOrder = (2 * items['reorder_level']) - items['stock']
+#         costToReOrder = itemsNeededToReOrder * items['unit_cost']
+#         print(f"Reorder {itemsNeededToReOrder} x {items['name']} (Rs {costToReOrder:,})")
+#         totalCost += costToReOrder
+#     else:
+#         print("All Stock OK") 
+          
+# print(f"Total Cost (expected: Rs {totalCost:,})") 
