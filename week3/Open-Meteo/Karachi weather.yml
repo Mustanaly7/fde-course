@@ -1,0 +1,31 @@
+info:
+  name: Karachi weather
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: |
+    https://api.open-meteo.com/v1/forecast?latitude=24.86&longitude=67.01&current=temperature_2m,wind_speed_2m
+  headers:
+    - name: Accept
+      value: application/json
+  params:
+    - name: latitude
+      value: "24.86"
+      type: query
+    - name: longitude
+      value: "67.01"
+      type: query
+    - name: current
+      value: |
+        temperature_2m,wind_speed_2m
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
