@@ -42,7 +42,7 @@
 
 # import json
 
-# with open("Week1_Questions/files_and_json/save_orders.json") as file:
+# with open("week1/files_and_json/save_orders.json") as file:
 #     fetchData = json.load(file)
 
 # totalPrice = 0
@@ -56,7 +56,7 @@
 
 # import json
 
-# with open("Week1_Questions/files_and_json/stock.json", "r") as file:
+# with open("week1/files_and_json/stock.json", "r") as file:
 #     Stock = json.load(file)
 
 # notebookSales = 30
@@ -65,14 +65,14 @@
 # if "markers" not in Stock:
 #     Stock["markers"] = 60
 
-# with open("Week1_Questions/files_and_json/stock.json", "w") as file:
+# with open("week1/files_and_json/stock.json", "w") as file:
 #     json.dump(Stock, file, indent=4)
 
 # Question 5 ---An API-shaped response---
 
 # import json
 
-# with open("Week1_Questions/files_and_json/response.json", "r") as file:
+# with open("week1/files_and_json/response.json", "r") as file:
 #     fetchResponse = json.load(file)
 
 # CustomerName = fetchResponse['data']['customer']['name']
@@ -94,5 +94,5 @@
 # summary['total_price'] = TotalPrice
 
 
-# with open("Week1_Questions/files_and_json/summary.json", "w") as file:
+# with open("week1/files_and_json/summary.json", "w") as file:
 #     json.dump(summary, file)

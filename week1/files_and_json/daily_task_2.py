@@ -2,7 +2,7 @@
 
 import json
 
-with open("Week1_Questions/files_and_json/expense.json", "r") as file:
+with open("week1/files_and_json/expense.json", "r") as file:
     fetchExpenses = json.load(file)
 
 totalPrice = 0

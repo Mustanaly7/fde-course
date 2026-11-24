@@ -2,7 +2,7 @@
 
 # Question 1 ---A shopping list---
 
-# with open("Week1_Questions/files_and_json/shopping.txt", "w") as file:
+# with open("week1/files_and_json/shopping.txt", "w") as file:
 #     file.write("Rice\n")
 #     file.write("Oil\n")
 #     file.write("Tea\n")
@@ -11,7 +11,7 @@
 # itemCount = 1
 # result = ""
 
-# with open("Week1_Questions/files_and_json/shopping.txt") as file:
+# with open("week1/files_and_json/shopping.txt") as file:
 #     for line in file:
 #         result += f"{itemCount}. {line.strip()}"
 
@@ -26,8 +26,8 @@
 
 
 # def add_note(text):
-#     with open("Week1_Questions/files_and_json/log.txt", "a") as file:
-#     with open("Week1_Questions/files_and_json/log.txt", "w") as file:
+#     with open("week1/files_and_json/log.txt", "a") as file:
+#     with open("week1/files_and_json/log.txt", "w") as file:
 #         file.write(text)
 
 # add_note("This is the 1st Append\n")
@@ -37,7 +37,7 @@
 # Question 3 ---A week of sales---
 
 # numbersList = []
-# with open("Week1_Questions/files_and_json/sales.txt") as file:
+# with open("week1/files_and_json/sales.txt") as file:
 #     for numbers in file:
 #         numbersList.append(int(numbers))
 
@@ -46,23 +46,23 @@
 
 # Question 4 ---Comma-separated orders---
 
-# orders = []
-# with open("Week1_Questions/files_and_json/orders.txt") as file:
-#     for line in file:
-#         line = line.strip()
+orders = []
+with open("week1/files_and_json/orders.txt") as file:
+    for line in file:
+        line = line.strip()
 
-#         if not line:
-#             continue
-#         data = line.split(",")
+        if not line:
+            continue
+        data = line.split(",")
 
-#         order_id = data[0]
-#         customer = data[1]
-#         total = int(data[2])
-#         status = data[3]
+        order_id = data[0]
+        customer = data[1]
+        total = int(data[2])
+        status = data[3]
 
-#         order = {"id": order_id, "customer": customer, "total": total, "status": status}
+        order = {"id": order_id, "customer": customer, "total": total, "status": status}
 
-#         orders.append(order)
+        orders.append(order)
 
 # total = 0
 # itemCount = 0
@@ -92,7 +92,7 @@
 
 # grand_total = 0
 
-# with open("Week1_Questions/files_and_json/report.txt", "w") as file:
+# with open("week1/files_and_json/report.txt", "w") as file:
 
 #     file.write("Order report\n")
 

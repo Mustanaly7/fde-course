@@ -29,7 +29,7 @@
 #     return f"{number:,}"
 
 
-# EXPENSES_FILE = load_expenses("week1_Questions/assignment_1/expenses.json")
+# EXPENSES_FILE = load_expenses("week1/assignment_1/expenses.json")
 
 # expenseCount = len(EXPENSES_FILE)
 # TotalSpend = 0
@@ -79,5 +79,5 @@
 # summary['total'] = TotalSpend
 # summary['by_category'] = category_totals(EXPENSES_FILE)
 
-# with open("week1_Questions/assignment_1/summary.json", "w") as file:
+# with open("week1/assignment_1/summary.json", "w") as file:
 #     json.dump(summary, file, indent=4)
