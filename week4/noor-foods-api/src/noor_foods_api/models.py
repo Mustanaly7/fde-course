@@ -1,10 +1,14 @@
 from datetime import UTC, date, datetime
 from decimal import Decimal
-from typing import Any
+from typing import Annotated, Any
 
+from pydantic import StringConstraints
 from sqlalchemy import DateTime, Text
-from sqlalchemy.dialects.postgresql import JSONB
-from sqlmodel import Field, SQLModel
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
+from sqlmodel import Field, Relationship, SQLModel
+
+from enum import StrEnum
+
 
 
 def utc_now() -> datetime:
@@ -25,6 +29,9 @@ class Category(SQLModel, table=True):
     category_id: int | None = Field(default=None, primary_key=True)
     name: str = Field(sa_type=Text, unique=True)
 
+class CategoryCreate(SQLModel):
+    name: str
+
 
 class Supplier(SQLModel, table=True):
     __tablename__ = "suppliers"
@@ -35,20 +42,67 @@ class Supplier(SQLModel, table=True):
     phone: str = Field(sa_type=Text)
 
 
-class Product(SQLModel, table=True):
+ProductName = Annotated[
+    str,
+    StringConstraints(strip_whitespace=True, min_length=2),
+]
+
+# A link to an image, e.g. https://example.com/rice.jpg
+ImageUrl = Annotated[
+    str,
+    StringConstraints(
+        strip_whitespace=True, max_length=2048, pattern=r"^https?://\S+$"
+    ),
+]
+MAX_IMAGES = 10
+
+
+class ProductBase(SQLModel):
+    name: ProductName = Field(sa_type=Text)
+    category_id: int = Field(foreign_key="categories.category_id")
+    supplier_id: int = Field(foreign_key="suppliers.supplier_id")
+    unit_price: Decimal = Field(max_digits=10, decimal_places=2, gt=0)
+    stock_quantity: int = Field(default=0, ge=0)
+    is_discontinued: bool = False
+    attributes: dict[str, Any] = Field(default_factory=dict, sa_type=JSONB)
+    # Image URLs (Postgres TEXT[]); the first one is the main image.
+    images: list[ImageUrl] = Field(
+        default_factory=list, sa_type=ARRAY(Text), max_length=MAX_IMAGES
+    )
+
+
+class Product(ProductBase, table=True):
     __tablename__ = "products"
 
     product_id: int | None = Field(default=None, primary_key=True)
     sku: str = Field(sa_type=Text, unique=True)
-    name: str = Field(sa_type=Text)
-    category_id: int = Field(foreign_key="categories.category_id")
-    supplier_id: int = Field(foreign_key="suppliers.supplier_id")
-    unit_price: Decimal = Field(max_digits=10, decimal_places=2)
-    stock_quantity: int = 0
-    is_discontinued: bool = False
-    attributes: dict[str, Any] = Field(default_factory=dict, sa_type=JSONB)
     added_on: date = Field(default_factory=date.today)
+    # Soft delete: deleting a product sets this instead of removing the row.
+    # Lives only on the table model, so API clients can't send it.
+    is_deleted: bool = False
 
+
+class ProductCreate(ProductBase):
+    sku: str = Field(min_length=3)
+
+
+class ProductUpdate(SQLModel):
+    name: ProductName | None = None
+    category_id: int | None = None
+    supplier_id: int | None = None
+    unit_price: Decimal | None = Field(
+        default=None, max_digits=10, decimal_places=2, gt=0
+    )
+    stock_quantity: int | None = Field(default=None, ge=0)
+    is_discontinued: bool | None = None
+    attributes: dict[str, Any] | None = None
+    images: list[ImageUrl] | None = Field(default=None, max_length=MAX_IMAGES)
+
+
+class ProductRead(ProductBase):
+    product_id: int
+    sku: str
+    added_on: date
 
 class Customer(SQLModel, table=True):
     __tablename__ = "customers"
@@ -84,6 +138,14 @@ class DiscountCode(SQLModel, table=True):
     valid_to: date
 
 
+class OrderStatus(StrEnum):
+    pending = "pending"
+    confirmed = "confirmed"
+    out_for_delivery = "out_for_delivery"
+    delivered = "delivered"
+    cancelled = "cancelled"
+
+
 class Order(SQLModel, table=True):
     __tablename__ = "orders"
 
@@ -92,7 +154,7 @@ class Order(SQLModel, table=True):
     ordered_at: datetime = Field(
         default_factory=utc_now, sa_type=DateTime(timezone=True)
     )
-    status: str = Field(default="pending", sa_type=Text)
+    status: OrderStatus = Field(default=OrderStatus.pending, sa_type=Text)
     rider_id: int | None = Field(
         default=None, foreign_key="riders.rider_id", ondelete="SET NULL"
     )
@@ -105,6 +167,17 @@ class Order(SQLModel, table=True):
     delivered_at: datetime | None = Field(
         default=None, sa_type=DateTime(timezone=True)
     )
+
+    customer: Customer = Relationship()
+    items: list[OrderItem] = Relationship(back_populates="order")
+
+    @property
+    def customer_name(self) -> str:
+        return self.customer.full_name
+
+    @property
+    def items_total(self) -> Decimal:
+        return sum((item.line_total for item in self.items), Decimal("0"))
 
 
 class OrderItem(SQLModel, table=True):
@@ -119,3 +192,49 @@ class OrderItem(SQLModel, table=True):
     product_id: int = Field(foreign_key="products.product_id", primary_key=True)
     quantity: int
     unit_price: Decimal = Field(max_digits=10, decimal_places=2)
+
+    order: Order = Relationship(back_populates="items")
+    product: Product = Relationship()
+
+    @property
+    def product_name(self) -> str:
+        return self.product.name
+
+    @property
+    def line_total(self) -> Decimal:
+        return self.unit_price * self.quantity
+
+
+class OrderItemRead(SQLModel):
+    product_id: int
+    product_name: str
+    quantity: int
+    unit_price: Decimal
+    line_total: Decimal
+
+
+class OrderRead(SQLModel):
+    order_id: int
+    customer_id: int
+    customer_name: str
+    status: OrderStatus
+    ordered_at: datetime
+    delivered_at: datetime | None
+    delivery_fee: Decimal
+
+
+class OrderDetail(OrderRead):
+    items: list[OrderItemRead]
+    items_total: Decimal
+
+class NewOrderItem(SQLModel):
+    product_id: int
+    quantity: int = Field(gt=0, le=50)
+
+
+class OrderCreate(SQLModel):
+    items: list[NewOrderItem] = Field(min_length=1)
+
+
+class OrderUpdate(SQLModel):
+    status: OrderStatus
